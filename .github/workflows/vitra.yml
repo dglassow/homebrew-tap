@@ -1,0 +1,31 @@
+name: Vitra Homebrew formula
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Formula/vitra.rb
+      - .github/workflows/vitra.yml
+
+permissions:
+  contents: read
+
+jobs:
+  installed-update-check:
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - name: Install and test the published formula
+        run: |
+          brew tap dglassow/tap
+          brew install --formula dglassow/tap/vitra
+          brew test dglassow/tap/vitra
+      - name: Check for updates from the installed keg
+        env:
+          NO_COLOR: '1'
+        run: |
+          vitra="$(brew --prefix dglassow/tap/vitra)/bin/vitra"
+          "$vitra" --version
+          result="$("$vitra" update --check)"
+          printf '%s\n' "$result"
+          [[ "$result" == *'Homebrew reports no update'*'dglassow/tap/vitra'* ]]
