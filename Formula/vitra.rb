@@ -1,9 +1,9 @@
 class Vitra < Formula
   desc "Coding agent with the IDE wired in"
   homepage "https://github.com/dglassow/Vitra"
-  url "https://github.com/dglassow/Vitra/releases/download/v18.5.0/vitra-darwin-arm64.tar.gz"
-  version "18.5.0"
-  sha256 "41f8f25d6d26086e1ae62a416581b841c0f4207cc01b8c708747a9238e74b402"
+  url "https://github.com/dglassow/Vitra/releases/download/v18.5.3/vitra-darwin-arm64.tar.gz"
+  version "18.5.3"
+  sha256 "040480d74615b681c044a621f877ecf8cffc289de49e2820694e5165ea974252"
   license "MIT"
 
   depends_on arch: :arm64
