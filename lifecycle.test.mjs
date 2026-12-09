@@ -6,9 +6,7 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 
 // Exercise Homebrew's serialized artifacts, not the recipe's source text.
-const tapRoot = execFileSync('brew', ['--repository', 'dglassow/tap'], { encoding: 'utf8' }).trim();
-const recipe = join(tapRoot, 'Casks', 'glass.rb');
-const metadata = JSON.parse(execFileSync('brew', ['info', '--cask', '--json=v2', recipe], { encoding: 'utf8' })).casks[0];
+const metadata = JSON.parse(execFileSync('brew', ['info', '--cask', '--json=v2', 'dglassow/tap/glass'], { encoding: 'utf8' })).casks[0];
 const lifecycle = metadata.artifacts.find(item => item.generated_script).generated_script[1].content;
 const guard = metadata.artifacts.find(item => item.preflight_steps).preflight_steps[0].steps[0].args[1];
 const labels = ['com.glassow.glass.backend', 'com.glassow.glass.computer'];

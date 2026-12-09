@@ -32,7 +32,10 @@ jobs:
           mkdir -p "$appdir" "$HOME/.glass" "$HOME/.local/bin"
           printf '%s' retained-owner-state > "$HOME/.glass/homebrew-smoke-state"
           brew install --cask --appdir="$appdir" dglassow/tap/glass
-          "$appdir/Glass.app/Contents/MacOS/glass-desktop" --version
+          version="$(ruby -ne 'puts $1 if /^  version \"([0-9.]+)\"$/' Casks/glass.rb)"
+          installed="$("$appdir/Glass.app/Contents/MacOS/glass-desktop" --version)"
+          echo "$installed (expected Glass $version)"
+          test "$installed" = "Glass $version"
           codesign --verify --deep --strict "$appdir/Glass.app"
           brew reinstall --cask --appdir="$appdir" dglassow/tap/glass
           brew uninstall --cask dglassow/tap/glass
