@@ -20,7 +20,7 @@ This tap contains packaging metadata only. Its version-pinned cask fetches `Glas
 brew install dglassow/tap/vitra
 ```
 
-The formula pins the signed and notarized [Vitra 18.5.3 archive](https://github.com/dglassow/Vitra/releases/tag/v18.5.3). To upgrade an existing install, run `brew update` and `brew upgrade dglassow/tap/vitra`.
+The formula pins the signed and notarized [Vitra 18.5.4 archive](https://github.com/dglassow/Vitra/releases/tag/v18.5.4). To upgrade an existing install, run `brew update` and `brew upgrade dglassow/tap/vitra`.
 
 To publish a new Vitra version through the tap:
 
