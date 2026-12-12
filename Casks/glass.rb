@@ -1,6 +1,6 @@
 cask "glass" do
-  version "0.3.14"
-  sha256 "e768f388e07ae8785c055ee0ecc9ff94e1faa33317beafdc055fb712995bc5c3"
+  version "0.3.15"
+  sha256 "da03e65cc223450b26f2324b5a12f77167811679c4590c101619e50c2038993d"
 
   url "https://github.com/dglassow/Glass/releases/download/v#{version}/Glass.dmg"
   name "Glass"
